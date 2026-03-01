@@ -1,16 +1,7 @@
 
-import createMiddleware from 'next-intl/middleware';
-import {locales} from './i18n';
- 
-export default createMiddleware({
-  // A list of all locales that are supported
-  locales,
- 
-  // Used when no locale matches
-  defaultLocale: 'es'
-});
- 
+// Middleware disabled - next-intl not installed
+// To enable internationalization, install next-intl: npm install next-intl
+
 export const config = {
-  // Match only internationalized pathnames
-  matcher: ['/', '/(es|en)/:path*']
+  matcher: []
 };

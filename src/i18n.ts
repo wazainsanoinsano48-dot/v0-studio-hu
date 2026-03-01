@@ -1,14 +1,5 @@
 
-import {getRequestConfig} from 'next-intl/server';
-import {notFound} from 'next/navigation';
+// i18n configuration disabled - next-intl not installed
+// To enable internationalization, install next-intl: npm install next-intl
 
 export const locales = ['en', 'es'] as const;
-
-export default getRequestConfig(async ({locale}) => {
-  // Validate that the incoming `locale` parameter is valid
-  if (!locales.includes(locale as any)) notFound();
- 
-  return {
-    messages: (await import(`./messages/${locale}.json`)).default
-  };
-});
