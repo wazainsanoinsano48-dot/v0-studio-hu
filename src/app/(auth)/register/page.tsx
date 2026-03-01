@@ -1,0 +1,73 @@
+
+"use client";
+
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { User, Building, ArrowRight } from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardFooter,
+} from "@/components/ui/card";
+
+const registrationOptions = [
+    {
+        icon: User,
+        label: "Registro Personal",
+        description: "Para clientes individuales y gestión de trámites personales.",
+        href: "/register/natural"
+    },
+    {
+        icon: Building,
+        label: "Registro de Empresa",
+        description: "Crea la cuenta principal para tu persona jurídica y accede a todos los módulos.",
+        href: "/register/juridico"
+    }
+];
+
+export default function RegisterPage() {
+  return (
+    <div className="w-full max-w-4xl mx-auto">
+        <div className="text-center mb-10">
+        <h1 className="text-3xl md:text-4xl font-bold mb-2">Elige tu Tipo de Cuenta</h1>
+        <p className="text-muted-foreground text-lg">
+            Selecciona el perfil que mejor se adapte a tus necesidades para comenzar.
+        </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {registrationOptions.map((account) => (
+            <Card
+            key={account.href}
+            className="flex flex-col text-center bg-card border hover:border-primary hover:shadow-lg transition-all"
+            >
+            <CardHeader className="items-center">
+                <div className="p-4 bg-primary/10 rounded-xl mb-4">
+                <account.icon className="h-8 w-8 text-primary" />
+                </div>
+                <CardTitle>{account.label}</CardTitle>
+            </CardHeader>
+            <CardContent className="flex-grow">
+                <CardDescription>{account.description}</CardDescription>
+            </CardContent>
+            <CardFooter>
+                <Button asChild className="w-full">
+                <Link href={account.href}>
+                    Registrarse <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+                </Button>
+            </CardFooter>
+            </Card>
+        ))}
+        </div>
+        <p className="mt-10 text-center text-sm text-muted-foreground">
+            ¿Ya tienes una cuenta?{" "}
+            <Link href="/login" className="font-semibold text-primary hover:underline">
+            Inicia sesión aquí
+            </Link>
+        </p>
+    </div>
+  );
+}
