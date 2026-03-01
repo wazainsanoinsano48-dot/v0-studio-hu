@@ -11,13 +11,11 @@ export default async function LocaleLayout({
   const { locale } = await params;
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <body className="relative">
-        <DynamicBackground />
-        <div className="relative flex min-h-screen flex-col">
-          {children}
-        </div>
-      </body>
-    </html>
+    <>
+      <DynamicBackground />
+      <div className="relative flex min-h-screen flex-col">
+        {children}
+      </div>
+    </>
   );
 }
